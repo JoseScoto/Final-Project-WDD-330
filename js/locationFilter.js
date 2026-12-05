@@ -7,11 +7,11 @@ export function matchesLocation(location, preference) {
     // Normalize the location string
     const normalizedLocation = String(location ?? "")
         .toLocaleLowerCase();
-    
+
     // Checking if the employer list worldwide availability
     const worldwideMatch =
         /\b(worldwide|global)\b/.test(normalizedLocation);
-    
+
     if (preference === "worldwide") {
         return worldwideMatch;
     }
@@ -21,7 +21,7 @@ export function matchesLocation(location, preference) {
         const regionalMatch =
             /\b(latam|latin america|central america|el salvador|americas)\b/
                 .test(normalizedLocation);
-        
+
         return worldwideMatch || regionalMatch;
     }
 

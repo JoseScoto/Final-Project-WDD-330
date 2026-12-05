@@ -1,5 +1,4 @@
 // This section coordinates the search, filtering and UI updates
-
 import { getJobs } from "./jobApi.js";
 import { renderJobs } from "./jobUI.js";
 import { matchesLocation } from "./locationFilter.js";
@@ -19,7 +18,7 @@ searchForm.addEventListener("submit", async (event) => {
   const query = String(formData.get("query") ?? "")
     .trim()
     .toLowerCase();
-  
+
   const technology = String(
     formData.get("technology") ?? "all" // Selects the value from the form field
   ).toLowerCase();
@@ -49,19 +48,19 @@ searchForm.addEventListener("submit", async (event) => {
         query === "" ||
         title.includes(query) ||
         tags.some((tag) => tag.includes(query));
-      
+
       // Checking if the job matches the technology
       const technologyMatches =
         technology === "all" ||
         title.includes(technology) ||
         tags.some((tag) => tag.includes(technology));
-      
+
       // Checking the job's location against the preference
       const locationMatches = matchesLocation(
         job.location,
         locationPreference
       );
-      
+
       // We keep the job only if both conditions are true
       return keywordMatches && technologyMatches && locationMatches;
     });
