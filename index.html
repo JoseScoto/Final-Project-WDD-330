@@ -71,7 +71,28 @@
 
     <section id="skills" aria-labelledby="skills-title" class="panel">
       <h2 id="skills-title">My skills</h2>
-      <p>In a later milestone, this section will let users maintain a skills profile and compare it with job requirements.</p>
+      <p>Add the technologies you already know.</p>
+
+      <form id="skills-form" class="search-form">
+        <label for="skill-input">Enter a skill</label>
+
+        <div class="search-row">
+          <input
+          type="text"
+          id="skill-input"
+          name="skill"
+          placeholder="eg. JavaScript"
+          maxlength="40"
+          required
+          >
+
+          <button type="submit">Add skill</button>
+        </div>
+      </form>
+
+      <p id="skills-status" role="status"></p>
+
+      <ul id="skills-list" class="skills-list"></ul>
     </section>
 
   </main>
