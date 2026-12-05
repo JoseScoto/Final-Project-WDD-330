@@ -28,8 +28,19 @@
       <form id="job-search-form" class="search-form">
         <label for="job-query">Job keyword</label>
         <div class="search-row">
-          <input id="job-query" name="query" type="search" placeholder="e.g. JavaScript" required>
+          <input id="job-query" name="query" type="search" placeholder="e.g. JavaScript">
           <button type="submit">Search jobs</button>
+        </div>
+        <div class="filter-row">
+          <label for="technology-filter">Technology</label>
+          <select id="technology-filter" name="technology">
+            <option value="all">All technologies</option>
+            <option value="javascript">JavaScript</option>
+            <option value="react">React</option>
+            <option value="python">Python</option>
+            <option value="typescript">TypeScript</option>
+            <option value="node.js">Node.js</option>
+          </select>
         </div>
       </form>
       <p id="job-status" role="status" aria-live="polite">Job search is not connected yet.</p>

@@ -52,7 +52,7 @@ export function renderJobs(jobs) {
 
                     link.href = url.href;
                     link.target = "_blank";
-                    link.rel + "noopener noreferrer";
+                    link.rel = "noopener noreferrer";
                     link.textContent = "View original listing";
                     link.classList.add("job-link");
 

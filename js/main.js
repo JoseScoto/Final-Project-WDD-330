@@ -15,10 +15,10 @@ searchForm.addEventListener("submit", async (event) => {
   const query = String(formData.get("query") ?? "")
     .trim()
     .toLowerCase();
-
-  if (!query) {
-    return;
-  }
+  
+  const technology = String(
+    formData.get("technology") ?? "all" // Selects the value from the form field
+  ).toLowerCase();
 
   jobStatus.textContent = "Loading jobs...";
   jobResults.replaceChildren(); // Removes old cards every new search
@@ -28,16 +28,28 @@ searchForm.addEventListener("submit", async (event) => {
 
     // Filtering only the jobs that satisfy our condition
     const matchingJobs = jobs.filter((job) => {
-      const titleMatches = job.title
-        .toLowerCase()
-        .includes(query);
+      // Converting job title to lowercase
+      const title = job.title.toLowerCase();
 
-      // Checking if at least one tag matches the search
-      const tagsMatch = job.tags.some((tag) =>
-        tag.toLowerCase().includes(query)
+      // Converting all technology tags to lowercase
+      const tags = job.tags.map((tag) =>
+        tag.toLowerCase()
       );
 
-      return titleMatches || tagsMatch;
+      // Checking if the job matches the keyword
+      const keywordMatches =
+        query === "" ||
+        title.includes(query) ||
+        tags.some((tag) => tag.includes(query));
+      
+      // Checking if the job matches the technology
+      const technologyMatches =
+        technology === "all" ||
+        title.includes(technology) ||
+        tags.some((tag) => tag.includes(technology));
+      
+      // We keep the job only if both conditions are true
+      return keywordMatches && technologyMatches;
     });
 
     renderJobs(matchingJobs);
