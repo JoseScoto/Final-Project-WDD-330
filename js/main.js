@@ -2,6 +2,7 @@
 
 import { getJobs } from "./jobApi.js";
 import { renderJobs } from "./jobUI.js";
+import { matchesLocation } from "./locationFilter.js";
 
 const searchForm = document.querySelector("#job-search-form");
 const jobStatus = document.querySelector("#job-status");
@@ -19,6 +20,10 @@ searchForm.addEventListener("submit", async (event) => {
   const technology = String(
     formData.get("technology") ?? "all" // Selects the value from the form field
   ).toLowerCase();
+
+  const locationPreference = String(
+    formData.get("location") ?? "all"
+  ).toLocaleLowerCase();
 
   jobStatus.textContent = "Loading jobs...";
   jobResults.replaceChildren(); // Removes old cards every new search
@@ -48,14 +53,25 @@ searchForm.addEventListener("submit", async (event) => {
         title.includes(technology) ||
         tags.some((tag) => tag.includes(technology));
       
+      // Checking the job's location against the preference
+      const locationMatches = matchesLocation(
+        job.location,
+        locationPreference
+      );
+      
       // We keep the job only if both conditions are true
-      return keywordMatches && technologyMatches;
+      return keywordMatches && technologyMatches && locationMatches;
     });
 
     renderJobs(matchingJobs);
 
+    const resultLabel =
+      locationPreference === "all"
+        ? "matching jobs found."
+        : "potential location matches found. Verify eligibility in each listing."
+
     jobStatus.textContent =
-      `${matchingJobs.length} matching jobs found.`;
+      `${matchingJobs.length} ${resultLabel}`;
 
   } catch (error) {
     console.error("Job search failed:", error);
