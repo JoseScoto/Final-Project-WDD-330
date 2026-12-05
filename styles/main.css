@@ -243,3 +243,11 @@ button:hover {
   padding: 0.4rem 0.75rem;
   flex-shrink: 0;
 }
+
+/* Technologies identified in the job description */
+.job-technologies {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid #334155;
+}

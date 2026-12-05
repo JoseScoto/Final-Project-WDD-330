@@ -42,6 +42,23 @@ export function renderJobs(jobs) {
         // Adding the job info to the card
         card.append(title, company, location, salary);
 
+        // Creating element to display detected technologies
+        const technologies = document.createElement("p");
+
+        technologies.classList.add("job-technologies");
+
+        // Getting the technology names of the job description
+        const detected = job.detectedTechnologies ?? [];
+
+        // Showing the names when one or more technologies are found
+        if (detected.length > 0) {
+            technologies.textContent =
+                `Technologies mentioned: ${detected.join(", ")}`;
+        } else {
+            technologies.textContent =
+                "Technologies mentioned: None detected";
+        }
+
         // Creating external link when a valid HTTP URL exists
         if (job.url) {
             try {
@@ -61,7 +78,7 @@ export function renderJobs(jobs) {
                         `View original listing for ${job.title}`
                     );
 
-                    card.append(link);
+                    card.append(title, company, location, salary, technologies);
                 }
             } catch {
                 // Skip missing or invalid URLs
