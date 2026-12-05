@@ -1,3 +1,5 @@
+// This section retrieves and prepares job data
+
 const API_URL = "https://remotive.com/api/remote-jobs?category=software-dev&limit=100";
 
 const CACHE_KEY = "coi_jobs";
