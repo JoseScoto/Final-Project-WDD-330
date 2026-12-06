@@ -264,3 +264,36 @@ button:hover {
 .skill-comparison p {
   margin: 0.4rem 0;
 }
+
+/* Buttons that open GitHub learning recommendations */
+.learn-button {
+  margin: 0.5rem 0.5rem 0.25rem 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Container for GitHub repository cards */
+.github-results {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Individual repository card */
+.repo-card {
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+.repo-card h3 {
+  margin-top: 0;
+  color: #5eead4;
+}
+
+/* External repository link */
+.repo-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
