@@ -95,5 +95,11 @@ export function initSkillsForm() {
         skillInput.focus();
 
         skillsStatus.textContent = `${newSkill} added.`;
+        
     });
+
+}
+
+export function getUserSkills() {
+    return skills;
 }

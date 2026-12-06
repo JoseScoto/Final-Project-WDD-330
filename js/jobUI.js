@@ -2,11 +2,14 @@
 
 const resultsConstainer = document.querySelector("#job-results");
 
-export function renderJobs(jobs) {
-    // Clearing results from previous searches
+export function renderJobs(jobs, userSkills) {
+    const savedSkillNames = userSkills.map((skill) =>
+        skill.toLowerCase()
+    );
+    // Removing cards from previous searches
     resultsConstainer.replaceChildren();
 
-    // Showing message when there are no results
+    // Display a message when there are no results
     if (jobs.length === 0) {
         const message = document.createElement("p");
         message.textContent = "No matching jobs found.";
@@ -14,7 +17,7 @@ export function renderJobs(jobs) {
         return;
     }
 
-    // Creating one card for every job in the array
+    // Creating one card for each job in the array
     // We will use textContent for security reasons since the info is coming from an external source
     jobs.forEach((job) => {
         const card = document.createElement("article");
@@ -33,31 +36,74 @@ export function renderJobs(jobs) {
         const location = document.createElement("p");
         location.textContent =
             `Location: ${job.location || "Not specified"}`;
-        
+
         // Salary 
         const salary = document.createElement("p");
         salary.textContent =
             `Salary: ${job.salary || "Not listed"}`;
-        
-        // Adding the job info to the card
-        card.append(title, company, location, salary);
+
+        // Technologies detected in the job description
+        const detected = job.detectedTechnologies ?? [];
 
         // Creating element to display detected technologies
         const technologies = document.createElement("p");
-
         technologies.classList.add("job-technologies");
 
-        // Getting the technology names of the job description
-        const detected = job.detectedTechnologies ?? [];
+        technologies.textContent = detected.length > 0
+            ? `Technologies mentioned: ${detected.join(", ")}`
+            : "Technologies mentioned: None detected";
 
-        // Showing the names when one or more technologies are found
-        if (detected.length > 0) {
-            technologies.textContent =
-                `Technologies mentioned: ${detected.join(", ")}`;
+        // Creating a section for the skill comparison
+        const comparison = document.createElement("div");
+        comparison.classList.add("skill-comparison");
+
+        if (detected.length === 0) {
+            // Nothing to compare when no technologies are detected
+            comparison.textContent =
+                "No detected technologies to compare.";
+        } else if (userSkills.length === 0) {
+            // Ask the user to create a skills profile
+            comparison.textContent =
+                "Add skills to your profile to see a comparison.";
         } else {
-            technologies.textContent =
-                "Technologies mentioned: None detected";
+            // Keep technologies found in the user's profile
+            const matched = detected.filter((technology) =>
+                savedSkillNames.includes(technology.toLowerCase())
+            );
+
+            // Keep technologies not listed in the user's profile
+            const notListed = detected.filter((technology) =>
+                !savedSkillNames.includes(technology.toLowerCase())
+            );
+
+            // Displaying the number of technologies matched
+            const summary = document.createElement("p");
+            summary.textContent =
+                `${matched.length} of ${detected.length} mentioned technologies are listed in your profile.`;
+
+            // DIsplaying technologies that appear inboth arrays
+            const matches = document.createElement("p");
+            matches.textContent =
+                `In your profile: ${matched.join(", ") || "None"}`;
+
+            // Display technologies absent from the saved profile
+            const gaps = document.createElement("p");
+            gaps.textContent =
+                `Not listed in your profile: ${notListed.join(", ") || "None"}`;
+
+            comparison.append(summary, matches, gaps);
+
         }
+
+        // Adding the job information and card comparison to the card
+        card.append(
+            title,
+            company,
+            location,
+            salary,
+            technologies,
+            comparison
+        );
 
         // Creating external link when a valid HTTP URL exists
         if (job.url) {
@@ -78,7 +124,8 @@ export function renderJobs(jobs) {
                         `View original listing for ${job.title}`
                     );
 
-                    card.append(title, company, location, salary, technologies);
+                    // Adding the link to the card
+                    card.append(link);
                 }
             } catch {
                 // Skip missing or invalid URLs

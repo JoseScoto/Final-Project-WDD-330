@@ -2,7 +2,7 @@
 import { getJobs } from "./jobApi.js";
 import { renderJobs } from "./jobUI.js";
 import { matchesLocation } from "./locationFilter.js";
-import { initSkillsForm } from "./skills.js";
+import { initSkillsForm, getUserSkills } from "./skills.js";
 
 const searchForm = document.querySelector("#job-search-form");
 const jobStatus = document.querySelector("#job-status");
@@ -65,7 +65,11 @@ searchForm.addEventListener("submit", async (event) => {
       return keywordMatches && technologyMatches && locationMatches;
     });
 
-    renderJobs(matchingJobs);
+    // Getting the skills currently saved in the user's profile
+    const userSkills = getUserSkills();
+
+    // Sending the matching jobs and user skills to the UI
+    renderJobs(matchingJobs, userSkills);
 
     const resultLabel =
       locationPreference === "all"
