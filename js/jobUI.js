@@ -1,4 +1,5 @@
 // This section converts the JavaScript job objects into HTML elements
+import { showGitHubRecommendations } from "./gitHubUI.js";
 
 const resultsConstainer = document.querySelector("#job-results");
 
@@ -92,6 +93,27 @@ export function renderJobs(jobs, userSkills) {
                 `Not listed in your profile: ${notListed.join(", ") || "None"}`;
 
             comparison.append(summary, matches, gaps);
+
+            // Offer learning projects for up to two technologies
+            // that are not listed in the user's profile
+            notListed.slice(0, 2).forEach((skill) => {
+
+                // Creating a button for this technology
+                const learnButton = document.createElement("button");
+
+                learnButton.type = "button";
+                learnButton.textContent = `Find GitHub projects for ${skill}`;
+                learnButton.classList.add("learn-button");
+
+                // Searching GitHub when the user clicks the button
+                learnButton.addEventListener("click", () => {
+                    showGitHubRecommendations(skill);
+                });
+
+                // Displaying the button inside the skills comparison
+                comparison.append(learnButton);
+            });
+
 
         }
 

@@ -19,7 +19,7 @@ function htmlTotext(html) {
     );
 
     // Removing script and style elements from the parsed document
-    document.querySelectorAll("script", "style").forEach((element) => {
+    document.querySelectorAll("script, style").forEach((element) => {
         element.remove();
     });
 
