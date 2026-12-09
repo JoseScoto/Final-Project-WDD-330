@@ -3,12 +3,14 @@ import { getJobs } from "./jobApi.js";
 import { renderJobs } from "./jobUI.js";
 import { matchesLocation } from "./locationFilter.js";
 import { initSkillsForm, getUserSkills } from "./skills.js";
+import { initSavedJobs } from "./savedJobs.js";
 
 const searchForm = document.querySelector("#job-search-form");
 const jobStatus = document.querySelector("#job-status");
 const jobResults = document.querySelector("#job-results");
 
 initSkillsForm();
+initSavedJobs();
 
 searchForm.addEventListener("submit", async (event) => {
   event.preventDefault(); // To prevent HTML form reloading the page

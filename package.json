@@ -1,0 +1,24 @@
+{
+  "name": "final-project-wdd-330",
+  "version": "1.0.0",
+  "description": "WDD330 final project — a browser-based application for finding remote technical jobs, reviewing location restrictions, comparing job requirements with user-entered skills, and discovering GitHub learning projects.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JoseScoto/Final-Project-WDD-330.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/JoseScoto/Final-Project-WDD-330/issues"
+  },
+  "homepage": "https://github.com/JoseScoto/Final-Project-WDD-330#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}

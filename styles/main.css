@@ -297,3 +297,54 @@ button:hover {
   margin-top: 0.5rem;
   font-weight: 700;
 }
+
+/* Contained for saved jobs */
+.saved-jobs-list {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Saved job card */
+.saved-job-card {
+  background: #0b1220;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+}
+
+/* Job saving and removal button */
+.save-job-button,
+.remove-saved-job {
+  margin: 0.5rem 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Spacing for the job title */
+.saved-job-card h3 {
+  margin-top: 0;
+  color: #5eead4;
+}
+
+/* ANIMATION */
+
+/* Animation of cards when they appear */
+@keyframes card-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* For users who prefer reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .job-card,
+  .repo-card,
+  .saved-job-card {
+    animation: card-appear 0.35s ease-out both;
+  }
+}

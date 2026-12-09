@@ -15,6 +15,7 @@
     <nav aria-label="Main navigation">
       <a href="#jobs">Explore jobs</a>
       <a href="#skills">My skills</a>
+      <a href="#saved-jobs">Saved Jobs</a>
     </nav>
   </header>
 
@@ -65,7 +66,7 @@
         <a href="https://remotive.com/remote-jobs">Remotive</a>
       </p>
 
-      <p id="job-status" role="status" aria-live="polite">Job search is not connected yet.</p>
+      <p id="job-status" role="status" aria-live="polite">Enter a keyword or choose filters, then select Search jobs.</p>
       <div id="job-results" class="results"></div>
     </section>
 
@@ -108,6 +109,19 @@
       </p>
     
       <div id="github-results" class="github-results"></div>
+    </section>
+
+    <section id="saved-jobs" aria-labelledby="saved-jobs-title" class="panel">
+      <h2 id="saved-jobs-title">Saved Jobs</h2>
+
+      <p>Save interesting opportunities for later.</p>
+
+      <p id="saved-jobs-status" role="status" aria-live="polite">
+        Your saved jobs are stored in this browser.
+      </p>
+
+      <div id="saved-jobs-list" class="saved-jobs-list"></div>
+
     </section>
 
   </main>

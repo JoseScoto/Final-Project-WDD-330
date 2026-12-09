@@ -1,5 +1,6 @@
 // This section converts the JavaScript job objects into HTML elements
 import { showGitHubRecommendations } from "./gitHubUI.js";
+import { saveJob } from "./savedJobs.js"
 
 const resultsConstainer = document.querySelector("#job-results");
 
@@ -153,6 +154,24 @@ export function renderJobs(jobs, userSkills) {
                 // Skip missing or invalid URLs
             }
         }
+
+        // Creting the button to save the job listing
+        const saveButton = document.createElement("button");
+
+        saveButton.type = "button";
+        saveButton.textContent = "Save job";
+        saveButton.classList.add("save-job-button");
+
+        // Storing the selected job
+        saveButton.addEventListener("click", () => {
+            saveJob(job);
+
+            // Showing the saved jobs section to user
+            document.querySelector("#saved-jobs").scrollIntoView();
+        });
+
+        // Adding the button to the job card
+        card.append(saveButton);
 
         // Display the completed card
         resultsConstainer.append(card);
